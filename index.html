@@ -1,747 +1,587 @@
 
-
 <!DOCTYPE html>
-
 <html lang="pt-BR">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Controle de Viagem - Porto Belo</title>
 
   <style>
-
     * {
-
       box-sizing: border-box;
-
       margin: 0;
-
       padding: 0;
-
       font-family: Arial, sans-serif;
-
     }
 
     body {
-
       background: #f3f5f2;
-
       color: #26352e;
-
       padding: 16px;
-
     }
 
     .container {
-
       max-width: 650px;
-
       margin: auto;
-
     }
 
     header {
-
       background: #153d32;
-
       color: white;
-
       padding: 25px 20px;
-
       border-radius: 18px;
-
       margin-bottom: 18px;
-
     }
 
     header h1 {
-
       font-size: 23px;
-
       margin-bottom: 8px;
-
     }
 
     header p {
-
       font-size: 14px;
-
       opacity: .9;
-
       line-height: 1.5;
-
     }
 
-    .cards {
-
-      display: grid;
-
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-
-      gap: 8px;
-
-      margin-bottom: 18px;
-
-    }
-
-    .card {
-
+    .section, .card {
       background: white;
-
-      border-radius: 15px;
-
-      padding: 13px 9px;
-
-      box-shadow: 0 2px 10px #00000008;
-
-      min-width: 0;
-
-    }
-
-    .card small {
-
-      color: #78847d;
-
-      font-size: 11px;
-
-    }
-
-    .card strong {
-
-      display: block;
-
-      font-size: 15px;
-
-      margin-top: 8px;
-
-      overflow-wrap: anywhere;
-
-    }
-
-    .section {
-
-      background: white;
-
       border-radius: 17px;
-
       padding: 20px;
-
       margin-bottom: 18px;
-
       box-shadow: 0 2px 10px #00000008;
-
     }
 
     h2 {
-
       font-size: 18px;
-
       margin-bottom: 16px;
-
       color: #153d32;
+    }
 
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      padding: 13px 9px;
+      margin-bottom: 0;
+      min-width: 0;
+    }
+
+    .card small {
+      color: #78847d;
+      font-size: 11px;
+    }
+
+    .card strong {
+      display: block;
+      font-size: 15px;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
     }
 
     label {
-
       display: block;
-
       font-size: 13px;
-
       font-weight: bold;
-
       margin-bottom: 7px;
-
     }
 
     input[type="text"],
-
     input[type="number"] {
-
       width: 100%;
-
       padding: 13px;
-
       border: 1px solid #dce3dd;
-
       border-radius: 10px;
-
       margin-bottom: 15px;
-
       font-size: 15px;
-
-      outline: none;
-
-    }
-
-    input:focus {
-
-      border-color: #153d32;
-
-    }
-
-    .checkbox-area {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 10px;
-
-      margin: 2px 0 17px;
-
-      font-size: 14px;
-
-    }
-
-    .checkbox-area input {
-
-      width: 18px;
-
-      height: 18px;
-
-      accent-color: #153d32;
-
-    }
-
-    .checkbox-area label {
-
-      margin: 0;
-
-      font-weight: normal;
-
     }
 
     button {
-
       border: none;
-
       border-radius: 10px;
-
       padding: 13px 16px;
-
       font-size: 14px;
-
       font-weight: bold;
-
       cursor: pointer;
-
     }
 
-    .add-button {
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
 
+    .primary {
       width: 100%;
-
       background: #153d32;
-
       color: white;
+    }
 
+    .google-button {
+      width: 100%;
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+      margin-top: 12px;
+    }
+
+    .logout {
+      background: #e9efeb;
+      color: #153d32;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .checkbox-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 17px;
+      font-size: 14px;
+    }
+
+    .checkbox-area input {
+      width: 18px;
+      height: 18px;
+      accent-color: #153d32;
+    }
+
+    .checkbox-area label {
+      margin: 0;
+      font-weight: normal;
     }
 
     .expense {
-
       display: flex;
-
       justify-content: space-between;
-
       align-items: center;
-
       gap: 12px;
-
       padding: 14px 0;
-
       border-bottom: 1px solid #edf0ed;
-
     }
 
     .expense:last-child {
-
       border-bottom: none;
-
     }
 
     .expense-info {
-
       min-width: 0;
-
     }
 
     .expense-info strong {
-
       display: block;
-
       font-size: 14px;
-
       overflow-wrap: anywhere;
-
     }
 
     .expense-info small {
-
       display: block;
-
       color: #78847d;
-
       font-size: 12px;
-
       margin-top: 5px;
-
     }
 
     .expense-right {
-
       display: flex;
-
       align-items: center;
-
       gap: 10px;
-
       flex-shrink: 0;
-
     }
 
     .expense-value {
-
       font-size: 14px;
-
       font-weight: bold;
-
     }
 
     .delete-button {
-
       background: #fcebea;
-
       color: #b33a32;
-
       padding: 8px 10px;
-
       font-size: 12px;
-
     }
 
-    .empty {
-
+    .empty, .message {
       color: #78847d;
-
       font-size: 14px;
-
       text-align: center;
-
       padding: 18px 0;
+    }
 
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #app {
+      display: none;
+    }
+
+    #login {
+      display: block;
     }
 
     @media (max-width: 380px) {
-
       .card {
-
         padding: 11px 7px;
-
       }
 
       .card strong {
-
         font-size: 13px;
-
       }
 
       .card small {
-
         font-size: 10px;
-
       }
 
       .expense-right {
-
         gap: 6px;
-
       }
-
     }
-
   </style>
-
 </head>
 
 <body>
+<div class="container">
 
-  <div class="container">
+  <header>
+    <h1>Viagem para Porto Belo 🌴</h1>
+    <p>02 a 05 de janeiro de 2027</p>
+    <p>2 pessoas • Orçamento: R$ 3.000,00</p>
+  </header>
 
-    <header>
+  <section class="section" id="login">
+    <h2>Acessar controle da viagem</h2>
+    <p class="message">
+      Entre com sua conta Google para visualizar e compartilhar os gastos.
+    </p>
+    <button class="google-button" id="loginButton">
+      Entrar com Google
+    </button>
+    <p class="message" id="loginMessage"></p>
+  </section>
 
-      <h1>Viagem para Porto Belo 🌴</h1>
+  <main id="app">
 
-      <p>02 a 05 de janeiro de 2027</p>
-
-      <p>2 pessoas • Orçamento: R$ 3.000,00</p>
-
-    </header>
+    <div class="user-bar">
+      <span id="userEmail"></span>
+      <button class="logout" id="logoutButton">Sair</button>
+    </div>
 
     <div class="cards">
-
       <div class="card">
-
         <small>Dinheiro disponível</small>
-
         <strong id="balance">R$ 3.000,00</strong>
-
       </div>
 
       <div class="card">
-
         <small>Total gasto</small>
-
         <strong id="totalSpent">R$ 0,00</strong>
-
       </div>
 
       <div class="card">
-
         <small>Gasto no cartão</small>
-
         <strong id="cardSpent">R$ 0,00</strong>
-
       </div>
-
     </div>
 
     <section class="section">
-
       <h2>Adicionar gasto</h2>
 
       <form id="expenseForm">
-
         <label for="description">Descrição do gasto</label>
-
-        <input
-
-          type="text"
-
-          id="description"
-
-          placeholder="Ex.: Mercado, combustível..."
-
-          required
-
-        >
+        <input type="text" id="description"
+          placeholder="Ex.: Mercado, combustível..." required>
 
         <label for="amount">Valor (R$)</label>
-
-        <input
-
-          type="number"
-
-          id="amount"
-
-          placeholder="0,00"
-
-          min="0.01"
-
-          step="0.01"
-
-          required
-
-        >
+        <input type="number" id="amount"
+          placeholder="0,00" min="0.01" step="0.01" required>
 
         <div class="checkbox-area">
-
           <input type="checkbox" id="creditCard">
-
           <label for="creditCard">Foi usado o cartão de crédito?</label>
-
         </div>
 
-        <button type="submit" class="add-button">
-
+        <button type="submit" class="primary" id="addButton">
           Adicionar gasto
-
         </button>
-
       </form>
-
+      <p id="formMessage" class="message"></p>
     </section>
 
     <section class="section">
-
       <h2>Histórico de gastos</h2>
-
       <div id="expenseList">
-
-        <p class="empty">Nenhum gasto registrado ainda.</p>
-
+        <p class="empty">Carregando gastos...</p>
       </div>
-
     </section>
 
-  </div>
+  </main>
+</div>
 
-  <script>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-    const INITIAL_BUDGET = 3000;
+<script>
+  const INITIAL_BUDGET = 3000;
 
-    const STORAGE_KEY = "controle-viagem-porto-belo-v1";
+  const ALLOWED_EMAILS = [
+    "kaikwillian99@gmail.com",
+    "mariavitoriakuller2@gmail.com"
+  ];
 
-    const balanceEl = document.getElementById("balance");
+  // Configuração do seu projeto Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyDCFqrP_1K6ucu-bl6COahOt8iZpWdks-4",
+    authDomain: "controle-viagem-porto-be-bd15d.firebaseapp.com",
+    projectId: "controle-viagem-porto-be-bd15d",
+    storageBucket: "controle-viagem-porto-be-bd15d.firebasestorage.app",
+    messagingSenderId: "820049359798",
+    appId: "1:820049359798:web:ec9b1872997eb40a8c8717",
+    measurementId: "G-5849386RWN"
+  };
 
-    const totalSpentEl = document.getElementById("totalSpent");
+  firebase.initializeApp(firebaseConfig);
 
-    const cardSpentEl = document.getElementById("cardSpent");
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const expensesRef = db.collection("expenses");
 
-    const expenseList = document.getElementById("expenseList");
+  const loginArea = document.getElementById("login");
+  const appArea = document.getElementById("app");
+  const loginMessage = document.getElementById("loginMessage");
+  const formMessage = document.getElementById("formMessage");
+  const loginButton = document.getElementById("loginButton");
 
-    const expenseForm = document.getElementById("expenseForm");
+  let expenses = [];
+  let unsubscribeExpenses = null;
 
-    let expenses = [];
+  function formatMoney(value) {
+    return Number(value).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
 
-    function loadExpenses() {
+  function showMessage(element, message) {
+    element.textContent = message;
+  }
 
-      try {
+  function updateSummary() {
+    const total = expenses.reduce(
+      (sum, expense) => sum + Number(expense.amount || 0), 0
+    );
 
-        const saved = localStorage.getItem(STORAGE_KEY);
+    const cardTotal = expenses.reduce(
+      (sum, expense) =>
+        sum + (expense.paymentMethod === "credit"
+          ? Number(expense.amount || 0) : 0), 0
+    );
 
-        expenses = saved ? JSON.parse(saved) : [];
+    document.getElementById("balance").textContent =
+      formatMoney(INITIAL_BUDGET - total);
 
-        if (!Array.isArray(expenses)) {
+    document.getElementById("totalSpent").textContent =
+      formatMoney(total);
 
-          expenses = [];
+    document.getElementById("cardSpent").textContent =
+      formatMoney(cardTotal);
+  }
 
+  function renderExpenses() {
+    const list = document.getElementById("expenseList");
+    list.innerHTML = "";
+
+    if (expenses.length === 0) {
+      list.innerHTML =
+        '<p class="empty">Nenhum gasto registrado ainda.</p>';
+      return;
+    }
+
+    expenses.forEach(expense => {
+      const item = document.createElement("div");
+      item.className = "expense";
+
+      const info = document.createElement("div");
+      info.className = "expense-info";
+
+      const description = document.createElement("strong");
+      description.textContent = expense.description;
+
+      const method = document.createElement("small");
+      method.textContent =
+        expense.paymentMethod === "credit"
+          ? "Cartão de crédito" : "Outros meios";
+
+      info.appendChild(description);
+      info.appendChild(method);
+
+      const right = document.createElement("div");
+      right.className = "expense-right";
+
+      const value = document.createElement("span");
+      value.className = "expense-value";
+      value.textContent = formatMoney(expense.amount);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete-button";
+      deleteButton.textContent = "Excluir";
+
+      deleteButton.addEventListener("click", async () => {
+        if (!confirm("Deseja excluir este gasto?")) return;
+
+        try {
+          await expensesRef.doc(expense.id).delete();
+        } catch (error) {
+          alert("Não foi possível excluir o gasto: " + error.message);
         }
-
-      } catch (error) {
-
-        expenses = [];
-
-      }
-
-    }
-
-    function saveExpenses() {
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
-
-    }
-
-    function formatMoney(value) {
-
-      return Number(value).toLocaleString("pt-BR", {
-
-        style: "currency",
-
-        currency: "BRL"
-
       });
 
+      right.appendChild(value);
+      right.appendChild(deleteButton);
+
+      item.appendChild(info);
+      item.appendChild(right);
+      list.appendChild(item);
+    });
+  }
+
+  function updateScreen() {
+    updateSummary();
+    renderExpenses();
+  }
+
+  function listenExpenses() {
+    if (unsubscribeExpenses) {
+      unsubscribeExpenses();
     }
 
-    function updateSummary() {
+    document.getElementById("expenseList").innerHTML =
+      '<p class="empty">Carregando gastos...</p>';
 
-      const total = expenses.reduce(
+    unsubscribeExpenses = expensesRef.onSnapshot(snapshot => {
+      expenses = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
 
-        (sum, expense) => sum + Number(expense.amount || 0),
-
-        0
-
+      expenses.sort((a, b) =>
+        (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
       );
-
-      const cardTotal = expenses.reduce(
-
-        (sum, expense) =>
-
-          sum + (expense.paymentMethod === "credit"
-
-            ? Number(expense.amount || 0)
-
-            : 0),
-
-        0
-
-      );
-
-      const balance = INITIAL_BUDGET - total;
-
-      balanceEl.textContent = formatMoney(balance);
-
-      totalSpentEl.textContent = formatMoney(total);
-
-      cardSpentEl.textContent = formatMoney(cardTotal);
-
-    }
-
-    function renderExpenses() {
-
-      expenseList.innerHTML = "";
-
-      if (expenses.length === 0) {
-
-        expenseList.innerHTML =
-
-          '<p class="empty">Nenhum gasto registrado ainda.</p>';
-
-        return;
-
-      }
-
-      const orderedExpenses = [...expenses].reverse();
-
-      orderedExpenses.forEach((expense) => {
-
-        const item = document.createElement("div");
-
-        item.className = "expense";
-
-        const info = document.createElement("div");
-
-        info.className = "expense-info";
-
-        const description = document.createElement("strong");
-
-        description.textContent = expense.description;
-
-        const method = document.createElement("small");
-
-        method.textContent =
-
-          expense.paymentMethod === "credit"
-
-            ? "Cartão de crédito"
-
-            : "Outros meios";
-
-        info.appendChild(description);
-
-        info.appendChild(method);
-
-        const right = document.createElement("div");
-
-        right.className = "expense-right";
-
-        const value = document.createElement("span");
-
-        value.className = "expense-value";
-
-        value.textContent = formatMoney(expense.amount);
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.className = "delete-button";
-
-        deleteButton.textContent = "Excluir";
-
-        deleteButton.addEventListener("click", () => {
-
-          deleteExpense(expense.id);
-
-        });
-
-        right.appendChild(value);
-
-        right.appendChild(deleteButton);
-
-        item.appendChild(info);
-
-        item.appendChild(right);
-
-        expenseList.appendChild(item);
-
-      });
-
-    }
-
-    function addExpense(description, amount, paymentMethod) {
-
-      const expense = {
-
-        id: Date.now().toString() + Math.random().toString(16).slice(2),
-
-        description,
-
-        amount,
-
-        paymentMethod
-
-      };
-
-      expenses.push(expense);
-
-      saveExpenses();
 
       updateScreen();
 
-    }
-
-    function deleteExpense(id) {
-
-      expenses = expenses.filter(
-
-        expense => expense.id !== id
-
+    }, error => {
+      showMessage(
+        formMessage,
+        "Erro ao carregar gastos: " + error.message
       );
+    });
+  }
 
-      saveExpenses();
+  loginButton.addEventListener("click", async () => {
+    const provider = new firebase.auth.GoogleAuthProvider();
 
-      updateScreen();
+    try {
+      loginButton.disabled = true;
+      showMessage(loginMessage, "Abrindo login do Google...");
 
+      await auth.signInWithPopup(provider);
+
+    } catch (error) {
+      showMessage(loginMessage, "Erro no login: " + error.message);
+      loginButton.disabled = false;
+    }
+  });
+
+  document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+      await auth.signOut();
+    });
+
+  auth.onAuthStateChanged(user => {
+    if (unsubscribeExpenses) {
+      unsubscribeExpenses();
+      unsubscribeExpenses = null;
     }
 
-    function updateScreen() {
-
-      updateSummary();
-
-      renderExpenses();
-
+    if (!user) {
+      loginArea.style.display = "block";
+      appArea.style.display = "none";
+      loginButton.disabled = false;
+      expenses = [];
+      return;
     }
 
-    expenseForm.addEventListener("submit", function(event) {
+    const email = (user.email || "").toLowerCase();
 
+    if (!ALLOWED_EMAILS.includes(email)) {
+      alert("Esta conta Google não tem autorização para acessar a viagem.");
+      auth.signOut();
+      return;
+    }
+
+    loginArea.style.display = "none";
+    appArea.style.display = "block";
+
+    document.getElementById("userEmail").textContent =
+      "Conectado: " + email;
+
+    listenExpenses();
+  });
+
+  document.getElementById("expenseForm")
+    .addEventListener("submit", async event => {
       event.preventDefault();
 
       const description = document
-
-        .getElementById("description")
-
-        .value.trim();
+        .getElementById("description").value.trim();
 
       const amount = Number(
-
         document.getElementById("amount").value
-
       );
 
-      const creditCard = document.getElementById("creditCard").checked;
+      const creditCard =
+        document.getElementById("creditCard").checked;
 
       if (!description || !Number.isFinite(amount) || amount <= 0) {
-
-        alert("Preencha a descrição e informe um valor válido.");
-
+        alert("Informe uma descrição e um valor válido.");
         return;
-
       }
 
-      addExpense(
+      const button = document.getElementById("addButton");
 
-        description,
+      try {
+        button.disabled = true;
+        showMessage(formMessage, "Salvando gasto...");
 
-        amount,
+        await expensesRef.add({
+          description,
+          amount,
+          paymentMethod: creditCard ? "credit" : "other",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          createdBy: auth.currentUser.email
+        });
 
-        creditCard ? "credit" : "other"
+        event.target.reset();
+        showMessage(formMessage, "Gasto salvo com sucesso!");
 
-      );
-
-      expenseForm.reset();
-
+      } catch (error) {
+        showMessage(formMessage, "Erro ao salvar: " + error.message);
+      } finally {
+        button.disabled = false;
+      }
     });
-
-    loadExpenses();
-
-    updateScreen();
-
-  </script>
+</script>
 
 </body>
-
 </html>
