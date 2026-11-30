@@ -1,392 +1,747 @@
 
+
 <!DOCTYPE html>
+
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#153d32">
-<title>Minha viagem | Porto Belo</title>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <meta charset="UTF-8">
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f3f5f2;
-  color: #24352e;
-  padding: 18px;
-}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-.container {
-  max-width: 520px;
-  margin: auto;
-}
+  <title>Controle de Viagem - Porto Belo</title>
 
-header {
-  background: #153d32;
-  color: white;
-  padding: 25px;
-  border-radius: 20px;
-  margin-bottom: 18px;
-}
+  <style>
 
-header small { color: #c5d8cd; }
-header h1 { font-size: 25px; margin: 8px 0; }
-header p { color: #d7e5dc; font-size: 14px; }
+    * {
 
-.cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
-}
+      box-sizing: border-box;
 
-.card {
-  background: white;
-  border-radius: 15px;
-  padding: 17px;
-  box-shadow: 0 2px 10px #00000008;
-}
+      margin: 0;
 
-.card small {
-  color: #78847d;
-  font-size: 12px;
-}
+      padding: 0;
 
-.card strong {
-  display: block;
-  font-size: 23px;
-  margin-top: 8px;
-}
+      font-family: Arial, sans-serif;
 
-.green { color: #23815b; }
+    }
 
-.section {
-  background: white;
-  padding: 20px;
-  border-radius: 18px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px #00000008;
-}
+    body {
 
-h2 {
-  font-size: 17px;
-  margin-bottom: 16px;
-}
+      background: #f3f5f2;
 
-label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 7px;
-  color: #647169;
-}
+      color: #26352e;
 
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #dce3dd;
-  border-radius: 11px;
-  font-size: 16px;
-  margin-bottom: 14px;
-  outline: none;
-  background: #fff;
-}
+      padding: 16px;
 
-input:focus { border-color: #39765d; }
+    }
 
-button {
-  border: none;
-  border-radius: 11px;
-  padding: 14px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
+    .container {
 
-.add {
-  width: 100%;
-  background: #153d32;
-  color: white;
-}
+      max-width: 650px;
 
-.expense {
-  padding: 14px 0;
-  border-bottom: 1px solid #edf0ed;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
+      margin: auto;
 
-.expense:last-child { border-bottom: none; }
+    }
 
-.expense-info { min-width: 0; }
+    header {
 
-.expense-info strong {
-  display: block;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
+      background: #153d32;
 
-.expense-info small {
-  color: #89938c;
-  font-size: 12px;
-}
+      color: white;
 
-.expense-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+      padding: 25px 20px;
 
-.expense-value {
-  font-weight: 700;
-  white-space: nowrap;
-}
+      border-radius: 18px;
 
-.delete {
-  background: #fff0ed;
-  color: #bd5143;
-  padding: 8px 10px;
-  font-size: 12px;
-}
+      margin-bottom: 18px;
 
-.empty {
-  text-align: center;
-  padding: 25px 10px;
-  color: #929b94;
-  font-size: 14px;
-}
+    }
 
-.footer {
-  text-align: center;
-  color: #9aa39c;
-  font-size: 12px;
-  padding: 15px;
-}
-</style>
+    header h1 {
+
+      font-size: 23px;
+
+      margin-bottom: 8px;
+
+    }
+
+    header p {
+
+      font-size: 14px;
+
+      opacity: .9;
+
+      line-height: 1.5;
+
+    }
+
+    .cards {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 8px;
+
+      margin-bottom: 18px;
+
+    }
+
+    .card {
+
+      background: white;
+
+      border-radius: 15px;
+
+      padding: 13px 9px;
+
+      box-shadow: 0 2px 10px #00000008;
+
+      min-width: 0;
+
+    }
+
+    .card small {
+
+      color: #78847d;
+
+      font-size: 11px;
+
+    }
+
+    .card strong {
+
+      display: block;
+
+      font-size: 15px;
+
+      margin-top: 8px;
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .section {
+
+      background: white;
+
+      border-radius: 17px;
+
+      padding: 20px;
+
+      margin-bottom: 18px;
+
+      box-shadow: 0 2px 10px #00000008;
+
+    }
+
+    h2 {
+
+      font-size: 18px;
+
+      margin-bottom: 16px;
+
+      color: #153d32;
+
+    }
+
+    label {
+
+      display: block;
+
+      font-size: 13px;
+
+      font-weight: bold;
+
+      margin-bottom: 7px;
+
+    }
+
+    input[type="text"],
+
+    input[type="number"] {
+
+      width: 100%;
+
+      padding: 13px;
+
+      border: 1px solid #dce3dd;
+
+      border-radius: 10px;
+
+      margin-bottom: 15px;
+
+      font-size: 15px;
+
+      outline: none;
+
+    }
+
+    input:focus {
+
+      border-color: #153d32;
+
+    }
+
+    .checkbox-area {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      margin: 2px 0 17px;
+
+      font-size: 14px;
+
+    }
+
+    .checkbox-area input {
+
+      width: 18px;
+
+      height: 18px;
+
+      accent-color: #153d32;
+
+    }
+
+    .checkbox-area label {
+
+      margin: 0;
+
+      font-weight: normal;
+
+    }
+
+    button {
+
+      border: none;
+
+      border-radius: 10px;
+
+      padding: 13px 16px;
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+    }
+
+    .add-button {
+
+      width: 100%;
+
+      background: #153d32;
+
+      color: white;
+
+    }
+
+    .expense {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 14px 0;
+
+      border-bottom: 1px solid #edf0ed;
+
+    }
+
+    .expense:last-child {
+
+      border-bottom: none;
+
+    }
+
+    .expense-info {
+
+      min-width: 0;
+
+    }
+
+    .expense-info strong {
+
+      display: block;
+
+      font-size: 14px;
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .expense-info small {
+
+      display: block;
+
+      color: #78847d;
+
+      font-size: 12px;
+
+      margin-top: 5px;
+
+    }
+
+    .expense-right {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      flex-shrink: 0;
+
+    }
+
+    .expense-value {
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+    }
+
+    .delete-button {
+
+      background: #fcebea;
+
+      color: #b33a32;
+
+      padding: 8px 10px;
+
+      font-size: 12px;
+
+    }
+
+    .empty {
+
+      color: #78847d;
+
+      font-size: 14px;
+
+      text-align: center;
+
+      padding: 18px 0;
+
+    }
+
+    @media (max-width: 380px) {
+
+      .card {
+
+        padding: 11px 7px;
+
+      }
+
+      .card strong {
+
+        font-size: 13px;
+
+      }
+
+      .card small {
+
+        font-size: 10px;
+
+      }
+
+      .expense-right {
+
+        gap: 6px;
+
+      }
+
+    }
+
+  </style>
+
 </head>
 
 <body>
-<div class="container">
 
-<header>
-  <small>CONTROLE DA VIAGEM</small>
-  <h1>Porto Belo</h1>
-  <p>02 a 05 de janeiro de 2027 · 2 pessoas</p>
-</header>
+  <div class="container">
 
-<div class="cards">
-  <div class="card">
-    <small>Dinheiro disponível</small>
-    <strong class="green" id="balance">R$ 3.000,00</strong>
-  </div>
+    <header>
 
-  <div class="card">
-    <small>Total gasto</small>
-    <strong id="totalSpent">R$ 0,00</strong>
-  </div>
-</div>
+      <h1>Viagem para Porto Belo 🌴</h1>
 
-<section class="section">
-  <h2>Adicionar gasto</h2>
+      <p>02 a 05 de janeiro de 2027</p>
 
-  <form id="expenseForm">
-    <label for="description">O que você gastou?</label>
-    <input
-      id="description"
-      type="text"
-      placeholder="Ex: Almoço, gasolina..."
-      required
-    >
+      <p>2 pessoas • Orçamento: R$ 3.000,00</p>
 
-    <label for="amount">Qual foi o valor?</label>
-    <input
-      id="amount"
-      type="number"
-      placeholder="0,00"
-      min="0.01"
-      step="0.01"
-      inputmode="decimal"
-      required
-    >
+    </header>
 
-    <button class="add" type="submit">
-      + Registrar gasto
-    </button>
-  </form>
-</section>
+    <div class="cards">
 
-<section class="section">
-  <h2>Histórico de gastos</h2>
+      <div class="card">
 
-  <div id="history">
-    <div class="empty">
-      Nenhum gasto registrado ainda.
+        <small>Dinheiro disponível</small>
+
+        <strong id="balance">R$ 3.000,00</strong>
+
+      </div>
+
+      <div class="card">
+
+        <small>Total gasto</small>
+
+        <strong id="totalSpent">R$ 0,00</strong>
+
+      </div>
+
+      <div class="card">
+
+        <small>Gasto no cartão</small>
+
+        <strong id="cardSpent">R$ 0,00</strong>
+
+      </div>
+
     </div>
+
+    <section class="section">
+
+      <h2>Adicionar gasto</h2>
+
+      <form id="expenseForm">
+
+        <label for="description">Descrição do gasto</label>
+
+        <input
+
+          type="text"
+
+          id="description"
+
+          placeholder="Ex.: Mercado, combustível..."
+
+          required
+
+        >
+
+        <label for="amount">Valor (R$)</label>
+
+        <input
+
+          type="number"
+
+          id="amount"
+
+          placeholder="0,00"
+
+          min="0.01"
+
+          step="0.01"
+
+          required
+
+        >
+
+        <div class="checkbox-area">
+
+          <input type="checkbox" id="creditCard">
+
+          <label for="creditCard">Foi usado o cartão de crédito?</label>
+
+        </div>
+
+        <button type="submit" class="add-button">
+
+          Adicionar gasto
+
+        </button>
+
+      </form>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Histórico de gastos</h2>
+
+      <div id="expenseList">
+
+        <p class="empty">Nenhum gasto registrado ainda.</p>
+
+      </div>
+
+    </section>
+
   </div>
-</section>
 
-<div class="footer">
-  Seus gastos ficam salvos neste navegador.
-</div>
+  <script>
 
-</div>
+    const INITIAL_BUDGET = 3000;
 
-<script>
-const INITIAL_BUDGET = 3000;
-const STORAGE_KEY = "controle-viagem-porto-belo-v1";
+    const STORAGE_KEY = "controle-viagem-porto-belo-v1";
 
-let expenses = [];
+    const balanceEl = document.getElementById("balance");
 
-const form = document.getElementById("expenseForm");
-const descriptionInput = document.getElementById("description");
-const amountInput = document.getElementById("amount");
-const historyElement = document.getElementById("history");
-const balanceElement = document.getElementById("balance");
-const totalSpentElement = document.getElementById("totalSpent");
+    const totalSpentEl = document.getElementById("totalSpent");
 
-function money(value) {
-  return Number(value).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
-}
+    const cardSpentEl = document.getElementById("cardSpent");
 
-function loadExpenses() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : [];
+    const expenseList = document.getElementById("expenseList");
 
-    expenses = Array.isArray(parsed)
-      ? parsed.filter(e =>
-          e &&
-          typeof e.description === "string" &&
-          Number.isFinite(Number(e.amount)) &&
-          Number(e.amount) > 0
-        )
-      : [];
+    const expenseForm = document.getElementById("expenseForm");
 
-  } catch (error) {
-    expenses = [];
-  }
-}
+    let expenses = [];
 
-function saveExpenses() {
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(expenses)
-    );
-  } catch (error) {
-    alert("Não foi possível salvar os gastos neste navegador.");
-  }
-}
+    function loadExpenses() {
 
-function render() {
-  const total = expenses.reduce(
-    (sum, expense) => sum + Number(expense.amount),
-    0
-  );
+      try {
 
-  const balance = INITIAL_BUDGET - total;
+        const saved = localStorage.getItem(STORAGE_KEY);
 
-  balanceElement.textContent = money(balance);
-  balanceElement.style.color =
-    balance < 0 ? "#bd5143" : "#23815b";
+        expenses = saved ? JSON.parse(saved) : [];
 
-  totalSpentElement.textContent = money(total);
+        if (!Array.isArray(expenses)) {
 
-  if (expenses.length === 0) {
-    historyElement.innerHTML =
-      '<div class="empty">Nenhum gasto registrado ainda.</div>';
-    return;
-  }
+          expenses = [];
 
-  historyElement.innerHTML = "";
+        }
 
-  [...expenses].reverse().forEach(expense => {
-    const item = document.createElement("div");
-    item.className = "expense";
+      } catch (error) {
 
-    const info = document.createElement("div");
-    info.className = "expense-info";
+        expenses = [];
 
-    const name = document.createElement("strong");
-    name.textContent = expense.description;
-
-    const date = document.createElement("small");
-    date.textContent = expense.date || "";
-
-    info.append(name, date);
-
-    const right = document.createElement("div");
-    right.className = "expense-right";
-
-    const value = document.createElement("span");
-    value.className = "expense-value";
-    value.textContent = money(expense.amount);
-
-    const remove = document.createElement("button");
-    remove.className = "delete";
-    remove.type = "button";
-    remove.textContent = "Excluir";
-
-    remove.addEventListener("click", () => {
-      if (confirm("Deseja excluir este gasto?")) {
-        expenses = expenses.filter(
-          e => e.id !== expense.id
-        );
-
-        saveExpenses();
-        render();
       }
+
+    }
+
+    function saveExpenses() {
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+
+    }
+
+    function formatMoney(value) {
+
+      return Number(value).toLocaleString("pt-BR", {
+
+        style: "currency",
+
+        currency: "BRL"
+
+      });
+
+    }
+
+    function updateSummary() {
+
+      const total = expenses.reduce(
+
+        (sum, expense) => sum + Number(expense.amount || 0),
+
+        0
+
+      );
+
+      const cardTotal = expenses.reduce(
+
+        (sum, expense) =>
+
+          sum + (expense.paymentMethod === "credit"
+
+            ? Number(expense.amount || 0)
+
+            : 0),
+
+        0
+
+      );
+
+      const balance = INITIAL_BUDGET - total;
+
+      balanceEl.textContent = formatMoney(balance);
+
+      totalSpentEl.textContent = formatMoney(total);
+
+      cardSpentEl.textContent = formatMoney(cardTotal);
+
+    }
+
+    function renderExpenses() {
+
+      expenseList.innerHTML = "";
+
+      if (expenses.length === 0) {
+
+        expenseList.innerHTML =
+
+          '<p class="empty">Nenhum gasto registrado ainda.</p>';
+
+        return;
+
+      }
+
+      const orderedExpenses = [...expenses].reverse();
+
+      orderedExpenses.forEach((expense) => {
+
+        const item = document.createElement("div");
+
+        item.className = "expense";
+
+        const info = document.createElement("div");
+
+        info.className = "expense-info";
+
+        const description = document.createElement("strong");
+
+        description.textContent = expense.description;
+
+        const method = document.createElement("small");
+
+        method.textContent =
+
+          expense.paymentMethod === "credit"
+
+            ? "Cartão de crédito"
+
+            : "Outros meios";
+
+        info.appendChild(description);
+
+        info.appendChild(method);
+
+        const right = document.createElement("div");
+
+        right.className = "expense-right";
+
+        const value = document.createElement("span");
+
+        value.className = "expense-value";
+
+        value.textContent = formatMoney(expense.amount);
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-button";
+
+        deleteButton.textContent = "Excluir";
+
+        deleteButton.addEventListener("click", () => {
+
+          deleteExpense(expense.id);
+
+        });
+
+        right.appendChild(value);
+
+        right.appendChild(deleteButton);
+
+        item.appendChild(info);
+
+        item.appendChild(right);
+
+        expenseList.appendChild(item);
+
+      });
+
+    }
+
+    function addExpense(description, amount, paymentMethod) {
+
+      const expense = {
+
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+
+        description,
+
+        amount,
+
+        paymentMethod
+
+      };
+
+      expenses.push(expense);
+
+      saveExpenses();
+
+      updateScreen();
+
+    }
+
+    function deleteExpense(id) {
+
+      expenses = expenses.filter(
+
+        expense => expense.id !== id
+
+      );
+
+      saveExpenses();
+
+      updateScreen();
+
+    }
+
+    function updateScreen() {
+
+      updateSummary();
+
+      renderExpenses();
+
+    }
+
+    expenseForm.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const description = document
+
+        .getElementById("description")
+
+        .value.trim();
+
+      const amount = Number(
+
+        document.getElementById("amount").value
+
+      );
+
+      const creditCard = document.getElementById("creditCard").checked;
+
+      if (!description || !Number.isFinite(amount) || amount <= 0) {
+
+        alert("Preencha a descrição e informe um valor válido.");
+
+        return;
+
+      }
+
+      addExpense(
+
+        description,
+
+        amount,
+
+        creditCard ? "credit" : "other"
+
+      );
+
+      expenseForm.reset();
+
     });
 
-    right.append(value, remove);
-    item.append(info, right);
+    loadExpenses();
 
-    historyElement.appendChild(item);
-  });
-}
+    updateScreen();
 
-form.addEventListener("submit", event => {
-  event.preventDefault();
-
-  const description = descriptionInput.value.trim();
-  const amount = Number(amountInput.value);
-
-  if (
-    !description ||
-    !Number.isFinite(amount) ||
-    amount <= 0
-  ) {
-    alert("Informe uma descrição e um valor válido.");
-    return;
-  }
-
-  expenses.push({
-    id: Date.now().toString() +
-        Math.random().toString(16).slice(2),
-    description,
-    amount,
-    date: new Date().toLocaleDateString("pt-BR")
-  });
-
-  saveExpenses();
-  render();
-
-  form.reset();
-  descriptionInput.focus();
-});
-
-loadExpenses();
-render();
-</script>
+  </script>
 
 </body>
+
 </html>
