@@ -91,13 +91,16 @@
     }
 
     input[type="text"],
-    input[type="number"] {
+    input[type="number"],
+    select {
       width: 100%;
       padding: 13px;
       border: 1px solid #dce3dd;
       border-radius: 10px;
       margin-bottom: 15px;
       font-size: 15px;
+      background: white;
+      color: #26352e;
     }
 
     button {
@@ -152,6 +155,29 @@
     .checkbox-area label {
       margin: 0;
       font-weight: normal;
+    }
+
+    .installment-area {
+      display: none;
+      margin-bottom: 15px;
+      padding: 14px;
+      background: #f3f5f2;
+      border-radius: 10px;
+    }
+
+    .installment-area label {
+      color: #153d32;
+    }
+
+    .installment-area select {
+      margin-bottom: 8px;
+    }
+
+    .installment-preview {
+      display: block;
+      color: #78847d;
+      font-size: 12px;
+      line-height: 1.5;
     }
 
     .expense {
@@ -300,13 +326,36 @@
         <input type="text" id="description"
           placeholder="Ex.: Mercado, combustível..." required>
 
-        <label for="amount">Valor (R$)</label>
+        <label for="amount">Valor total (R$)</label>
         <input type="number" id="amount"
           placeholder="0,00" min="0.01" step="0.01" required>
 
         <div class="checkbox-area">
           <input type="checkbox" id="creditCard">
           <label for="creditCard">Foi usado o cartão de crédito?</label>
+        </div>
+
+        <div class="installment-area" id="installmentArea">
+          <label for="installments">Número de parcelas</label>
+
+          <select id="installments">
+            <option value="1">À vista (1x)</option>
+            <option value="2">2 parcelas</option>
+            <option value="3">3 parcelas</option>
+            <option value="4">4 parcelas</option>
+            <option value="5">5 parcelas</option>
+            <option value="6">6 parcelas</option>
+            <option value="7">7 parcelas</option>
+            <option value="8">8 parcelas</option>
+            <option value="9">9 parcelas</option>
+            <option value="10">10 parcelas</option>
+            <option value="11">11 parcelas</option>
+            <option value="12">12 parcelas</option>
+          </select>
+
+          <small class="installment-preview" id="installmentPreview">
+            Selecione o número de parcelas.
+          </small>
         </div>
 
         <button type="submit" class="primary" id="addButton">
@@ -339,7 +388,6 @@
     "mariavitoriakuller2@gmail.com"
   ];
 
-  // Configuração do seu projeto Firebase
   const firebaseConfig = {
     apiKey: "AIzaSyDCFqrP_1K6ucu-bl6COahOt8iZpWdks-4",
     authDomain: "controle-viagem-porto-be-bd15d.firebaseapp.com",
@@ -362,6 +410,12 @@
   const formMessage = document.getElementById("formMessage");
   const loginButton = document.getElementById("loginButton");
 
+  const creditCardCheckbox = document.getElementById("creditCard");
+  const installmentArea = document.getElementById("installmentArea");
+  const installmentsSelect = document.getElementById("installments");
+  const amountInput = document.getElementById("amount");
+  const installmentPreview = document.getElementById("installmentPreview");
+
   let expenses = [];
   let unsubscribeExpenses = null;
 
@@ -375,6 +429,35 @@
   function showMessage(element, message) {
     element.textContent = message;
   }
+
+  function updateInstallmentPreview() {
+    const amount = Number(amountInput.value);
+    const installments = Number(installmentsSelect.value);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      installmentPreview.textContent =
+        "Informe o valor da compra para visualizar as parcelas.";
+      return;
+    }
+
+    const installmentValue = Math.round(
+      (amount / installments) * 100
+    ) / 100;
+
+    installmentPreview.textContent =
+      `${installments}x de ${formatMoney(installmentValue)} ` +
+      `(valor total: ${formatMoney(amount)})`;
+  }
+
+  creditCardCheckbox.addEventListener("change", () => {
+    installmentArea.style.display =
+      creditCardCheckbox.checked ? "block" : "none";
+
+    updateInstallmentPreview();
+  });
+
+  amountInput.addEventListener("input", updateInstallmentPreview);
+  installmentsSelect.addEventListener("change", updateInstallmentPreview);
 
   function updateSummary() {
     const total = expenses.reduce(
@@ -418,9 +501,21 @@
       description.textContent = expense.description;
 
       const method = document.createElement("small");
-      method.textContent =
-        expense.paymentMethod === "credit"
-          ? "Cartão de crédito" : "Outros meios";
+
+      if (expense.paymentMethod === "credit") {
+        const installments = Math.max(
+          1, Number(expense.installments || 1)
+        );
+
+        const installmentValue = Math.round(
+          (Number(expense.amount) / installments) * 100
+        ) / 100;
+
+        method.textContent =
+          `Cartão de crédito · ${installments}x de ${formatMoney(installmentValue)}`;
+      } else {
+        method.textContent = "Outros meios";
+      }
 
       info.appendChild(description);
       info.appendChild(method);
@@ -550,11 +645,23 @@
         document.getElementById("amount").value
       );
 
-      const creditCard =
-        document.getElementById("creditCard").checked;
+      const creditCard = creditCardCheckbox.checked;
+
+      const installments = creditCard
+        ? Number(installmentsSelect.value)
+        : 1;
 
       if (!description || !Number.isFinite(amount) || amount <= 0) {
         alert("Informe uma descrição e um valor válido.");
+        return;
+      }
+
+      if (
+        creditCard &&
+        (!Number.isInteger(installments) ||
+         installments < 1 || installments > 12)
+      ) {
+        alert("Selecione um número válido de parcelas.");
         return;
       }
 
@@ -568,11 +675,16 @@
           description,
           amount,
           paymentMethod: creditCard ? "credit" : "other",
+          installments: creditCard ? installments : 1,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           createdBy: auth.currentUser.email
         });
 
         event.target.reset();
+        installmentArea.style.display = "none";
+        installmentPreview.textContent =
+          "Selecione o número de parcelas.";
+
         showMessage(formMessage, "Gasto salvo com sucesso!");
 
       } catch (error) {
